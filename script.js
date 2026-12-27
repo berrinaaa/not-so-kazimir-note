@@ -48,14 +48,14 @@ let typingRunId = 0;
 
 // ===== ISI SURAT SCENE 3 =====
 const FINAL_LETTER_CONTENT = {
-  salutation: "happy new year, \n little star!",
+  salutation: "happy new year, \n (not so) kazimir!",
   para1:
     "before the year completely turns over, i wanted to leave a quiet and honest piece of my heart here with no expectations, no pressure, just pure truth. when everything slows down at the end of the year, my mind naturally wanders back to the people who shaped me, and you will always be one of them.",
   para2:
     "even though our story looks different now, knowing you, really knowing you, remains one of the most meaningful chapters of my life. the love and care i have for you didn’t just disappear. it simply settled into a softer, quieter place where i’m always cheering for you from afar. i’m still proud of how far you’ve come, still rooting for the dreams you rarely talk about out loud, and still hoping you never forget how much good you bring into this world.",
   para3:
     "as 2027 begins, my deepest wish is that life is extraordinarily gentle with you. i hope it protects your heart, eases the weight you carry silently, and leads you to the kind of peace and happiness that feels like home. take care of yourself, always.",
-  signature: "(not so) miphyrose ♥︎",
+  signature: "(not so) miphyrose",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
