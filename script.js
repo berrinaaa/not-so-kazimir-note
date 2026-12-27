@@ -48,14 +48,14 @@ let typingRunId = 0;
 
 // ===== ISI SURAT SCENE 3 =====
 const FINAL_LETTER_CONTENT = {
-  salutation: "Happy New Year, My Favorite Person!",
+  salutation: "happy new year, \n little star!",
   para1:
-    "Terima kasih sudah hadir dan menemani perjalanan sepanjang tahun 2026 ini. Setiap langkah, cerita sederhana, dan tawa yang terbagi membuat tahun ini terasa jauh lebih hangat dan berarti.",
+    "before the year completely turns over, i wanted to leave a quiet and honest piece of my heart here with no expectations, no pressure, just pure truth. when everything slows down at the end of the year, my mind naturally wanders back to the people who shaped me, and you will always be one of them.",
   para2:
-    "Dari momen pertama yang manis sampai hari-hari paling spontan dan tak terduga, semua kenangan kecil itu selalu punya tempat istimewa. Terima kasih untuk hal-hal kecil, perhatian tulus, dan kesabaran yang selalu bikin nyaman.",
+    "even though our story looks different now, knowing you, really knowing you, remains one of the most meaningful chapters of my life. the love and care i have for you didn’t just disappear. it simply settled into a softer, quieter place where i’m always cheering for you from afar. i’m still proud of how far you’ve come, still rooting for the dreams you rarely talk about out loud, and still hoping you never forget how much good you bring into this world.",
   para3:
-    "Untuk tahun 2027, semoga selalu dipenuhi kesehatan, kebahagiaan, hal-hal baik, dan mimpi yang satu per satu terwujud. Mari kita buka lembaran baru ini dengan senyum dan cerita yang lebih indah lagi.",
-  signature: "Always yours",
+    "as 2027 begins, my deepest wish is that life is extraordinarily gentle with you. i hope it protects your heart, eases the weight you carry silently, and leads you to the kind of peace and happiness that feels like home. take care of yourself, always.",
+  signature: "(not so) miphyrose ♥︎",
 };
 
 // ===== BACKGROUND MUSIC: FADE IN & FADE OUT =====
@@ -261,7 +261,7 @@ function playPolaroidCloseSound() {
   playSoftChime(523.25, now + 0.045, 0.3, 0.022);
 }
 
-// Scene 3 confetti chime (suara typewriter sudah dihapus)
+// Scene 3 confetti chime
 function playConfettiChimeSound() {
   if (!audioCtx) return;
   const now = audioCtx.currentTime;
@@ -334,7 +334,6 @@ heartSealBtn.addEventListener("click", () => {
     sceneTwoOverlay.classList.add("active");
     sceneTwoOverlay.setAttribute("aria-hidden", "false");
     drawPolaroidString();
-    // Putar lagu dengan efek fade-in saat masuk ke Scene 2 (Polaroid)
     playBgMusicWithFadeIn(0.45, 4000);
   }, 4700);
 });
@@ -412,7 +411,7 @@ polaroidItems.forEach((item) => {
 if (modalCloseBtn) modalCloseBtn.addEventListener("click", closePolaroidModal);
 if (modalBackdrop) modalBackdrop.addEventListener("click", closePolaroidModal);
 
-// Helper Confetti pastel
+// Helper Confetti bernuansa kopi
 function spawnConfetti(targetLayer, colors, total = 48) {
   if (!targetLayer) return;
   targetLayer.innerHTML = "";
@@ -520,7 +519,7 @@ async function startFinalLetterTyping() {
   if (!ok5) return;
 
   playConfettiChimeSound();
-  spawnConfetti(s3ConfettiLayer, ["#F7DAD9", "#FBF2C0", "#FFF8E7", "#6F4E37"], 56);
+  spawnConfetti(s3ConfettiLayer, ["#F3E9D7", "#D6BFA6", "#B08968", "#7A553A"], 56);
 }
 
 // ===== TOMBOL "READ AGAIN" -> LANGSUNG KE SCENE 1 (AMPLOP) TANPA GLIMPSE POLAROID =====
@@ -532,8 +531,6 @@ if (readAgainBtn) {
 
     typingRunId += 1;
 
-    // 1. Sembunyikan Scene 2 (Polaroid) & kembalikan surat ke amplop SEKETIKA
-    //    saat Scene 3 masih menutupi layar, agar tidak sempat terlihat sama sekali
     sceneTwoOverlay.style.transition = "none";
     sceneTwoOverlay.classList.remove("active", "turning-page");
     sceneTwoOverlay.setAttribute("aria-hidden", "true");
@@ -555,12 +552,10 @@ if (readAgainBtn) {
     document.body.classList.remove("is-transitioning");
     envelopeFloat.classList.remove("paused");
 
-    // 2. Tutup Scene 3 secara perlahan (fade out langsung menampilkan amplop awal)
     sceneThreeOverlay.classList.remove("active");
     sceneThreeOverlay.setAttribute("aria-hidden", "true");
     s3ConfettiLayer.innerHTML = "";
 
-    // 3. Setelah Scene 3 selesai memudar, reset state Scene 3 & aktifkan kembali transisi Scene 2
     setTimeout(() => {
       sceneThreeOverlay.classList.remove("letter-popped", "letter-unfolded");
       resetFinalLetterText();
@@ -577,7 +572,7 @@ if (turnPageBtn) {
     scrapbookScrollArea.classList.add("scroll-locked");
     sceneTwoOverlay.classList.add("turning-page");
     playPaperSlideSound();
-    spawnConfetti(confettiLayer, ["#F7DAD9", "#FFD0CD", "#FBF2C0", "#6F4E37"], 48);
+    spawnConfetti(confettiLayer, ["#F3E9D7", "#D6BFA6", "#B08968", "#7A553A"], 48);
 
     setTimeout(() => {
       sceneThreeOverlay.classList.add("active");
